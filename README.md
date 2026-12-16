@@ -4,11 +4,17 @@
 
 **Senior Solution Engineer · Apps & Agents**
 
-Microsoft Power Platform · Copilot Studio · Dataverse · PCF
+End-to-end agent solutions across the Microsoft stack
 
+Microsoft Foundry · Azure · Microsoft 365 Copilot · Work IQ · Copilot Studio · Power Platform
+
+[![Microsoft Foundry](https://img.shields.io/badge/Microsoft_Foundry-0F6CBD?style=for-the-badge&logo=microsoft&logoColor=white)](https://github.com/nbackers/foundry-supplier-onboarding)
+[![Microsoft 365 Copilot](https://img.shields.io/badge/Microsoft_365_Copilot-5059C9?style=for-the-badge&logo=microsoft&logoColor=white)](https://github.com/nbackers/workiq-supplier-onboarding)
 [![Copilot Studio](https://img.shields.io/badge/Copilot_Studio-0F6CBD?style=for-the-badge&logo=microsoft&logoColor=white)](https://github.com/nbackers)
 [![Power Platform](https://img.shields.io/badge/Power_Platform-742774?style=for-the-badge&logo=microsoftpowerplatform&logoColor=white)](https://github.com/nbackers)
 [![Dataverse](https://img.shields.io/badge/Dataverse-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://github.com/nbackers)
+[![Azure](https://img.shields.io/badge/Azure-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white)](https://github.com/nbackers/agentic-reference-architecture)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://github.com/nbackers/foundry-supplier-onboarding)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://github.com/nbackers)
 
 </div>
@@ -17,8 +23,9 @@ Microsoft Power Platform · Copilot Studio · Dataverse · PCF
 
 ## About
 
-I build agents and applications on the Microsoft Power Platform, and the automation and governance
-that keeps them running once they are real.
+I design and build end-to-end agent solutions on the Microsoft stack: pro-code agents on Microsoft
+Foundry and Azure, agents in the flow of work with Microsoft 365 Copilot, Work IQ and Copilot Studio,
+and the identity, security, evaluation and governance that keep them running once they are real.
 
 This profile is a **pattern library**. Each repository demonstrates a reusable approach to a common
 problem, published so others can adapt it, and is labelled with how far it has been taken:
@@ -39,6 +46,72 @@ problem, published so others can adapt it, and is labelled with how far it has b
 ---
 
 ## Portfolio
+
+### End-to-end solutions & architecture
+
+One fictional scenario, Contoso supplier onboarding, built three ways: the pro-code agents, the
+Microsoft 365 experience, and the architecture that joins them. Synthetic data only.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+#### [Supplier Onboarding on Foundry](https://github.com/nbackers/foundry-supplier-onboarding)
+
+![Maturity](https://img.shields.io/badge/design_reference-lightgrey?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-85_passing-success?style=flat-square)
+![Eval gate](https://img.shields.io/badge/eval_gate-in_CI-success?style=flat-square)
+![Foundry](https://img.shields.io/badge/Foundry_Agent_Service-0F6CBD?style=flat-square)
+
+**Problem:** a model can be talked into things by a supplier's document, relay a sanctions result
+wrongly, or cite a policy clause that does not exist. Most multi-agent demos let the model route,
+so none of that can be tested without a model.
+
+**Approach:** agents propose, code decides. Four versioned Foundry agents with strict output, read-only
+MCP tools behind API Management, AI Search grounding with checked citations, a policy engine and
+guards that hold when the model is wrong, eleven scenarios with planted model faults, an evaluation
+gate in CI, and Bicep with no secrets anywhere.
+
+</td>
+<td width="50%" valign="top">
+
+#### [Supplier Onboarding with Work IQ](https://github.com/nbackers/workiq-supplier-onboarding)
+
+![Maturity](https://img.shields.io/badge/design_reference-lightgrey?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-78_passing-success?style=flat-square)
+![M365 Copilot](https://img.shields.io/badge/Microsoft_365_Copilot-5059C9?style=flat-square)
+![Work IQ](https://img.shields.io/badge/Work_IQ-742774?style=flat-square)
+
+**Problem:** what an organisation knows about a supplier is in mail, meetings and files, not the
+supplier master. Copying it into an index overshares; asking around takes days.
+
+**Approach:** a Microsoft 365 Copilot declarative agent and a Copilot Studio agent that reach that
+knowledge through Work IQ as the person asking, with Teams approvals, Dataverse records, Purview
+labels deciding what can be shared, and a tested guard library: cited or it didn't happen, no
+judgements about people, separation of duties, and an approval card that never carries evidence.
+
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+
+#### [Agentic Reference Architecture](https://github.com/nbackers/agentic-reference-architecture)
+
+![Maturity](https://img.shields.io/badge/design_reference-lightgrey?style=flat-square)
+![Patterns](https://img.shields.io/badge/10_patterns-0F6CBD?style=flat-square)
+![Templates](https://img.shields.io/badge/3_templates-742774?style=flat-square)
+
+**Problem:** agent projects stall on everything around the model: identity, data, tools, governance
+and operations. And teams pick a builder before they understand the job.
+
+**Approach:** the layers an end-to-end agent solution needs, from experience to trust plane and
+AgentOps; a decision framework for declarative agents, Copilot Studio, Foundry and Agent Framework,
+and for MCP, OpenAPI and A2A; ten patterns; a security baseline mapped to the OWASP Top 10 for LLM
+Applications and NIST AI RMF; and solution design, agent card and threat model templates.
+
+</td>
+</tr>
+</table>
 
 ### Agents & AI
 
@@ -190,7 +263,9 @@ tenant. Each repo has an issue template for exactly that.
 
 | Principle | In practice |
 |---|---|
-| **Generic, reusable patterns** | Each repo stands alone. No customer data, branding or configuration. |
+| **Generic, reusable patterns** | Each repo stands alone. No customer data, branding or configuration. Fictional names only. |
+| **Agents propose, code decides** | Models read, look up and draft. Outcomes, hard stops and approvals are deterministic and tested. |
+| **Secure by default** | No secrets in code or config. Managed identities, least privilege, untrusted input fenced, humans at the gates. |
 | **Explicit about certainty** | Maturity labels, verified versus unverified, and dated findings that are revisited when the platform changes. |
 | **Guardrails in code** | Where a wrong model answer matters, the rule is enforced deterministically and tested, not only asked for in a prompt. |
 | **Built for handover** | Configuration over customisation. Environment variables, not hardcoded IDs. Scripts that change an environment say so. |
@@ -200,6 +275,10 @@ tenant. Each repo has an issue template for exactly that.
 
 ## Stack
 
+![Microsoft Foundry](https://img.shields.io/badge/Microsoft_Foundry-0F6CBD?style=flat-square&logo=microsoft&logoColor=white)
+![Azure](https://img.shields.io/badge/Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
+![Microsoft 365 Copilot](https://img.shields.io/badge/Microsoft_365_Copilot-5059C9?style=flat-square&logo=microsoft&logoColor=white)
+![Work IQ](https://img.shields.io/badge/Work_IQ-742774?style=flat-square)
 ![Copilot Studio](https://img.shields.io/badge/Copilot_Studio-0F6CBD?style=flat-square&logo=microsoft&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-000000?style=flat-square)
 ![Dataverse](https://img.shields.io/badge/Dataverse-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
@@ -210,6 +289,8 @@ tenant. Each repo has an issue template for exactly that.
 ![PCF](https://img.shields.io/badge/PCF-0F6CBD?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Bicep](https://img.shields.io/badge/Bicep-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)
 ![C#](https://img.shields.io/badge/C%23-239120?style=flat-square&logo=csharp&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=flat-square&logo=powershell&logoColor=white)
 
